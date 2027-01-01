@@ -276,7 +276,7 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="availability"><span /> Technology · Research ·</div>
+              <div className="availability"><span /> Technology · Research · Web Development</div>
               <p className="hero-kicker">HELLO, I'M AMRITA PUDASAINI</p>
               <h1>Turning complex ideas into <span>meaningful work.</span></h1>
               <h2>AI/ML & Robotics Enthusiast ·</h2>
@@ -298,7 +298,6 @@ function App() {
               <div className="portrait-frame">
                 <img src={profileImg} alt="Amrita Pudasaini" />
               </div>
-              <div className="floating-note note-top"><Sparkles size={16} /> Curious by nature</div>
               <div className="floating-note note-bottom"><Code size={17} /> AI · Robotics · Ideas</div>
               <div className="portrait-decoration" />
             </div>
@@ -489,7 +488,7 @@ function App() {
 
       <footer className="site-footer">
         <div className="container footer-content">
-          <div><a className="footer-brand" href="#home">Amrita<span>.</span></a><p>AI/ML · Robotics · Technical Content Creation</p></div>
+          <div><a className="footer-brand" href="#home">Amrita<span>.</span></a><p>AI/ML · Robotics · Web Development</p></div>
           <div className="footer-socials">
             <a href="https://github.com/AmritaPudasaini" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={19} /></a>
             <a href="https://www.linkedin.com/in/amrita-pudasaini-696700259/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={19} /></a>
