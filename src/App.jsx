@@ -129,6 +129,7 @@ const App = () => {
               <a href="#experience" className="text-gray-600 hover:text-blue-600 transition-colors">Experience</a>
               <a href="#projects" className="text-gray-600 hover:text-blue-600 transition-colors">Projects</a>
               <a href="#education" className="text-gray-600 hover:text-blue-600 transition-colors">Education</a>
+              <a href="#creative" className="text-gray-600 hover:text-blue-600 transition-colors">Content & Creative</a>
             </nav>
             <div className="flex space-x-4">
               <a href="https://github.com/AmritaPudasaini" className="text-gray-600 hover:text-gray-900 transition-colors">
