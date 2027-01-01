@@ -237,12 +237,12 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="availability"><span /> Technology · Research · Creative Content</div>
+              <div className="availability"><span /> Technology · Research ·</div>
               <p className="hero-kicker">HELLO, I'M AMRITA PUDASAINI</p>
               <h1>Turning complex ideas into <span>meaningful work.</span></h1>
-              <h2>AI/ML & Robotics Enthusiast · Technical Content Creator</h2>
+              <h2>AI/ML & Robotics Enthusiast</h2>
               <p className="hero-description">
-                I explore artificial intelligence, robotics, and emerging technologies while creating practical solutions and communicating technical ideas through clear content and visual storytelling.
+                I explore artificial intelligence, machine learning, and robotics, focusing on emerging technologies and developing practical, innovative solutions.
               </p>
               <div className="hero-buttons">
                 <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
