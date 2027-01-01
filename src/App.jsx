@@ -259,7 +259,6 @@ function App() {
               <div className="portrait-frame">
                 <img src={profileImg} alt="Amrita Pudasaini" />
               </div>
-              <div className="floating-note note-top"><Sparkles size={16} /> Curious by nature</div>
               <div className="floating-note note-bottom"><Code size={17} /> AI · Robotics · Ideas</div>
               <div className="portrait-decoration" />
             </div>
