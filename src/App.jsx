@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   Github, Linkedin, Mail, ExternalLink, Code, GraduationCap,
   Briefcase, Terminal, FileText, Palette, Menu, X, Sun, Moon,
-  ArrowUpRight, Sparkles
+  ArrowUpRight, Sparkles, ChevronLeft, ChevronRight, Maximize2
 } from "lucide-react";
 import "./App.css";
 
@@ -150,6 +150,24 @@ const creativeWorks = [
   { image: vacancyPoster, title: "Recruitment Announcement", category: "Organizational Communication", description: "Recruitment announcement designed for digital publication." }
 ];
 
+const galleryItems = [
+  ...projects.map((project, index) => ({
+    image: project.image,
+    title: project.title,
+    category: "Project",
+    description: project.description,
+    tags: project.technologies,
+    link: project.link,
+    key: `project-${index}`
+  })),
+  ...creativeWorks.map((work, index) => ({
+    ...work,
+    category: "Creative work · " + work.category,
+    tags: [work.category, "Robotics Association of Nepal"],
+    key: `creative-${index}`
+  }))
+];
+
 const researchPapers = [
   {
     title: "Pneumonia Detection Using Chest X-rays",
@@ -195,6 +213,16 @@ function App() {
     }
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [galleryFilter, setGalleryFilter] = useState("All");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const visibleGalleryItems = galleryFilter === "All"
+    ? galleryItems
+    : galleryItems.filter((item) => galleryFilter === "Projects" ? item.key.startsWith("project-") : item.key.startsWith("creative-"));
+  const currentGalleryItem = visibleGalleryItems[galleryIndex] || visibleGalleryItems[0];
+  const showPreviousGalleryItem = () => setGalleryIndex((index) => (index - 1 + visibleGalleryItems.length) % visibleGalleryItems.length);
+  const showNextGalleryItem = () => setGalleryIndex((index) => (index + 1) % visibleGalleryItems.length);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -204,6 +232,17 @@ function App() {
       // Theme still works for the current session if storage is unavailable.
     }
   }, [theme]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return undefined;
+    const handleGalleryKeys = (event) => {
+      if (event.key === "Escape") setLightboxOpen(false);
+      if (event.key === "ArrowLeft") showPreviousGalleryItem();
+      if (event.key === "ArrowRight") showNextGalleryItem();
+    };
+    window.addEventListener("keydown", handleGalleryKeys);
+    return () => window.removeEventListener("keydown", handleGalleryKeys);
+  }, [lightboxOpen, visibleGalleryItems.length]);
 
   const toggleTheme = () => setTheme((current) => current === "light" ? "dark" : "light");
 
@@ -237,12 +276,12 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="availability"><span /> Technology · Research ·</div>
+              <div className="availability"><span /> Technology · Research · Creative Content</div>
               <p className="hero-kicker">HELLO, I'M AMRITA PUDASAINI</p>
               <h1>Turning complex ideas into <span>meaningful work.</span></h1>
-              <h2>AI/ML & Robotics Enthusiast</h2>
+              <h2>AI/ML & Robotics Enthusiast · Technical Content Creator</h2>
               <p className="hero-description">
-                I explore artificial intelligence, machine learning, and robotics, focusing on emerging technologies and developing practical, innovative solutions.
+                I explore artificial intelligence, robotics, and emerging technologies while creating practical solutions and communicating technical ideas through clear content and visual storytelling.
               </p>
               <div className="hero-buttons">
                 <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
@@ -259,6 +298,7 @@ function App() {
               <div className="portrait-frame">
                 <img src={profileImg} alt="Amrita Pudasaini" />
               </div>
+              <div className="floating-note note-top"><Sparkles size={16} /> Curious by nature</div>
               <div className="floating-note note-bottom"><Code size={17} /> AI · Robotics · Ideas</div>
               <div className="portrait-decoration" />
             </div>
@@ -320,21 +360,15 @@ function App() {
 
         <section id="creative" className="section">
           <div className="container">
-            <SectionHeading eyebrow="VISUAL STORYTELLING" title="Content & creative portfolio" description="A selection of social media content, graphic design, academic research, and technical documentation." />
-            <div className="subsection-heading">
+            <SectionHeading eyebrow="TECHNICAL COMMUNICATION" title="Content, research & documentation" description="Academic research and technical documentation, alongside a visual portfolio of my software, AI/ML, robotics, and creative work." />
+            <div className="creative-gallery-note">
               <div className="subsection-icon"><Palette size={21} /></div>
-              <div><h3>Social media & graphic design</h3><p>Robotics Association of Nepal</p></div>
+              <div>
+                <h3>Creative work & project visuals</h3>
+                <p>Browse all project images, RAN posters, event graphics, and social media designs in the interactive portfolio gallery.</p>
+                <a className="text-link" href="#projects">Explore the visual gallery <ArrowUpRight size={15} /></a>
+              </div>
             </div>
-            <p className="subsection-description">Promotional posters, social media graphics, event announcements, and visual materials created during my involvement with Robotics Association of Nepal.</p>
-            <div className="creative-grid">
-              {creativeWorks.map((work) => (
-                <article className="creative-card" key={work.title}>
-                  <div className="creative-image"><img src={work.image} alt={work.title} loading="lazy" /></div>
-                  <div className="creative-info"><span className="category-label">{work.category}</span><h4>{work.title}</h4><p>{work.description}</p></div>
-                </article>
-              ))}
-            </div>
-            <p className="fine-print">Selected visual materials created for organizational communication and promotional activities at RAN.</p>
 
             <div className="research-section">
               <div className="subsection-heading">
@@ -360,23 +394,66 @@ function App() {
 
         <section id="projects" className="section section-muted">
           <div className="container">
-            <SectionHeading eyebrow="SELECTED PROJECTS" title="Things I've worked on." description="A collection of software, AI/ML, robotics, and data engineering projects." />
-            <div className="projects-grid">
-              {projects.map((project, index) => (
-                <article className="project-card" key={project.title}>
-                  <div className="project-image">
-                    <img src={project.image} alt={project.title} loading="lazy" />
-                    <span className="project-number">0{index + 1}</span>
-                  </div>
-                  <div className="project-body">
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="tag-list">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
-                    {project.link && <a className="text-link" href={project.link} target="_blank" rel="noopener noreferrer">View project <ExternalLink size={15} /></a>}
-                  </div>
-                </article>
-              ))}
+            <SectionHeading eyebrow="THE COMPLETE VISUAL COLLECTION" title="Projects & creative gallery" description="Explore project showcases and creative designs in one place. Use the filters, arrows, or thumbnails to browse the collection." />
+            <div className="gallery-toolbar">
+              <div className="gallery-filters" role="group" aria-label="Filter gallery images">
+                {["All", "Projects", "Creative"].map((filter) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    className={`gallery-filter ${galleryFilter === filter ? "active" : ""}`}
+                    onClick={() => { setGalleryFilter(filter); setGalleryIndex(0); }}
+                    aria-pressed={galleryFilter === filter}
+                  >{filter}</button>
+                ))}
+              </div>
+              <span className="gallery-count">{String(galleryIndex + 1).padStart(2, "0")} / {String(visibleGalleryItems.length).padStart(2, "0")}</span>
             </div>
+
+            {currentGalleryItem && (
+              <div className="portfolio-gallery">
+                <div className="gallery-feature">
+                  <div className="gallery-main-image">
+                    <img key={currentGalleryItem.key} src={currentGalleryItem.image} alt={currentGalleryItem.title} />
+                    <span className="gallery-image-category">{currentGalleryItem.category}</span>
+                    <button className="gallery-expand" type="button" onClick={() => setLightboxOpen(true)} aria-label="Open image preview" title="View image larger"><Maximize2 size={18} /></button>
+                    <button className="gallery-arrow gallery-arrow-left" type="button" onClick={showPreviousGalleryItem} aria-label="Previous image"><ChevronLeft size={23} /></button>
+                    <button className="gallery-arrow gallery-arrow-right" type="button" onClick={showNextGalleryItem} aria-label="Next image"><ChevronRight size={23} /></button>
+                  </div>
+                  <div className="gallery-details">
+                    <div>
+                      <span className="gallery-kicker">FEATURED VISUAL · {String(galleryIndex + 1).padStart(2, "0")}</span>
+                      <h3>{currentGalleryItem.title}</h3>
+                      <p>{currentGalleryItem.description}</p>
+                      <div className="tag-list gallery-tags">{currentGalleryItem.tags.slice(0, 7).map((tag) => <span key={tag}>{tag}</span>)}</div>
+                    </div>
+                    {currentGalleryItem.link && <a className="text-link gallery-project-link" href={currentGalleryItem.link} target="_blank" rel="noopener noreferrer">View project <ExternalLink size={15} /></a>}
+                  </div>
+                </div>
+                <div className="gallery-dots" aria-label="Choose gallery image">
+                  {visibleGalleryItems.map((item, index) => (
+                    <button key={item.key} type="button" className={`gallery-dot ${galleryIndex === index ? "active" : ""}`} onClick={() => setGalleryIndex(index)} aria-label={`Show ${item.title}`} aria-current={galleryIndex === index ? "true" : undefined} />
+                  ))}
+                </div>
+                <div className="gallery-thumbnails" aria-label="Gallery thumbnails">
+                  {visibleGalleryItems.map((item, index) => (
+                    <button key={item.key} type="button" className={`gallery-thumbnail ${galleryIndex === index ? "active" : ""}`} onClick={() => setGalleryIndex(index)} aria-label={`Show ${item.title}`} aria-pressed={galleryIndex === index}>
+                      <img src={item.image} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {lightboxOpen && currentGalleryItem && (
+              <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={`Image preview: ${currentGalleryItem.title}`} onClick={() => setLightboxOpen(false)}>
+                <button className="lightbox-close" type="button" onClick={() => setLightboxOpen(false)} aria-label="Close image preview"><X size={24} /></button>
+                <button className="lightbox-arrow lightbox-arrow-left" type="button" onClick={(event) => { event.stopPropagation(); showPreviousGalleryItem(); }} aria-label="Previous image"><ChevronLeft size={28} /></button>
+                <img src={currentGalleryItem.image} alt={currentGalleryItem.title} onClick={(event) => event.stopPropagation()} />
+                <button className="lightbox-arrow lightbox-arrow-right" type="button" onClick={(event) => { event.stopPropagation(); showNextGalleryItem(); }} aria-label="Next image"><ChevronRight size={28} /></button>
+                <p>{currentGalleryItem.title}</p>
+              </div>
+            )}
           </div>
         </section>
 
