@@ -24,7 +24,7 @@ import electricityImg from './assets/electricityusage.jpg';
 import pgsSearchImg from './assets/PGS-SearchEngine.jpg';
 import pneumoniaImg from './assets/pneumoniadetection.jpg';
 import taskmanagement from './assets/taskmanagement.jpg';
-import civicaiImg from './assets/civicai.png';
+import civicaiImg from './assets/civicai.jpg';
 
 // RAN Social Media & Graphic Design Assets
 import eventPoster from './assets/content/event.jpg';
