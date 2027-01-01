@@ -38,6 +38,26 @@ const App = () => {
 
   // Featured Projects
   const projects = [
+    
+  {
+    title: "CIVICAI – AI-Powered Civic Complaint Management System",
+    description: "Developed an AI-powered civic complaint management platform designed for Nepal. The system analyzes citizen-submitted complaints using Natural Language Processing and computer vision to classify complaints, identify urgency, assign priority levels, and detect potential duplicate reports. It integrates MuRIL for multilingual text processing and EfficientNet-B0 for image analysis, with a GIS-based authority dashboard for complaint monitoring and management.",
+    technologies: [
+      "Python",
+      "Django REST Framework",
+      "React",
+      "MuRIL",
+      "EfficientNet-B0",
+      "NLP",
+      "Computer Vision",
+      "Machine Learning",
+      "Docker",
+      "GIS"
+    ],
+    link: "https://github.com/AmritaPudasaini/CivicAI-FinalYearProject"
+  },
+
+
     {
       title: "IoT Reception Robot",
       description: "An autonomous robot designed to navigate office environments, greet visitors, and provide information about colleges.",
