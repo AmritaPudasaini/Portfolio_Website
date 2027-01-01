@@ -9,6 +9,14 @@ import electricityImg from './assets/electricityusage.jpg';
 import pgsSearchImg from './assets/PGS-SearchEngine.jpg';
 import pneumoniaImg from './assets/pneumoniadetection.jpg';
 import taskmanagement from './assets/taskmanagement.jpg';
+// RAN Social Media & Graphic Design Assets
+import eventPoster from './assets/content/event.jpg';
+import eventPoster2 from './assets/content/event1.jpg';
+import poster from './assets/content/poster.jpg';
+import poster1 from './assets/content/poster1.jpg';
+import poster2 from './assets/content/poster2.jpg';
+import poster3 from './assets/content/poster3.jpg';
+import vacancyPoster from './assets/content/vacancypost.jpg';
 
 const App = () => {
   const projects = [
@@ -115,6 +123,51 @@ const App = () => {
         "Contributed to the organization of inter-school robotics competitions at RAN, taking on roles in event management while also designing and building functional robots for competitions and demonstrations."
       ]
     },
+  ];
+
+  const creativeWorks = [
+    {
+      image: eventPoster,
+      title: "Event Promotion",
+      category: "Event Graphics",
+      description: "Visual content created for organizational events and activities."
+    },
+    {
+      image: eventPoster2,
+      title: "Event Communication",
+      category: "Event Graphics",
+      description: "Promotional visual material for event communication."
+    },
+    {
+      image: poster,
+      title: "Promotional Poster",
+      category: "Graphic Design",
+      description: "Designed promotional graphics for RAN activities."
+    },
+    {
+      image: poster1,
+      title: "Social Media Design",
+      category: "Social Media",
+      description: "Digital content developed for online audience engagement."
+    },
+    {
+      image: poster2,
+      title: "Campaign Visual",
+      category: "Campaign Design",
+      description: "Visual communication material for organizational outreach."
+    },
+    {
+      image: poster3,
+      title: "Promotional Graphics",
+      category: "Graphic Design",
+      description: "Creative visual assets for robotics and STEM initiatives."
+    },
+    {
+      image: vacancyPoster,
+      title: "Recruitment Announcement",
+      category: "Organizational Communication",
+      description: "Designed a recruitment announcement for digital publication."
+    }
   ];
 
   return (
