@@ -276,7 +276,7 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="availability"><span /> Technology · Research · Web Development</div>
+              <div className="availability"><span /> Technology · Research · Web Development . </div>
               <p className="hero-kicker">HELLO, I'M AMRITA PUDASAINI</p>
               <h1>Turning complex ideas into <span>meaningful work.</span></h1>
               <h2>AI/ML & Robotics Enthusiast ·</h2>
