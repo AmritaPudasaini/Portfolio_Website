@@ -24,6 +24,7 @@ import electricityImg from './assets/electricityusage.jpg';
 import pgsSearchImg from './assets/PGS-SearchEngine.jpg';
 import pneumoniaImg from './assets/pneumoniadetection.jpg';
 import taskmanagement from './assets/taskmanagement.jpg';
+import civicaiImg from './assets/civicai.png';
 
 // RAN Social Media & Graphic Design Assets
 import eventPoster from './assets/content/event.jpg';
@@ -54,7 +55,8 @@ const App = () => {
       "Docker",
       "GIS"
     ],
-    link: "https://github.com/AmritaPudasaini/CivicAI-FinalYearProject"
+    link: "https://github.com/AmritaPudasaini/CivicAI-FinalYearProject",
+    image: civicaiImg
   },
 
 
