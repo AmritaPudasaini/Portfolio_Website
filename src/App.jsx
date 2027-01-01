@@ -276,10 +276,10 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="availability"><span /> Technology · Research · Creative Content</div>
+              <div className="availability"><span /> Technology · Research ·</div>
               <p className="hero-kicker">HELLO, I'M AMRITA PUDASAINI</p>
               <h1>Turning complex ideas into <span>meaningful work.</span></h1>
-              <h2>AI/ML & Robotics Enthusiast · Technical Content Creator</h2>
+              <h2>AI/ML & Robotics Enthusiast ·</h2>
               <p className="hero-description">
                 I explore artificial intelligence, robotics, and emerging technologies while creating practical solutions and communicating technical ideas through clear content and visual storytelling.
               </p>
@@ -313,9 +313,8 @@ function App() {
               <div className="about-copy">
                 <h3>My journey</h3>
                 <p>Hello! I'm Amrita Pudasaini, a technology enthusiast with a keen interest in Artificial Intelligence, Machine Learning, Robotics, and the Internet of Things. I enjoy exploring how emerging technologies can be applied to solve real-world problems.</p>
-                <p>Alongside my technical interests, I enjoy creating digital content, designing promotional graphics, and communicating technology-related ideas through accessible and engaging materials.</p>
                 <div className="skill-tags">
-                  {["Python", "Machine Learning", "Deep Learning", "Neural Networks", "Microcontrollers", "Docker", "Apache Airflow", "Drone Piloting", "React", "Networking", "SQL", "HTML", "CSS", "GitHub", "Robotics", "Technical Writing", "Graphic Design", "Social Media Content"].map((item) => <span key={item}>{item}</span>)}
+                  {["Web Development","Python", "Machine Learning", "Deep Learning", "Neural Networks", "Microcontrollers", "Docker", "Apache Airflow", "Drone Piloting", "React", "Networking", "SQL", "HTML", "CSS", "GitHub", "Robotics", "Technical Writing", "Graphic Design", "Social Media Content"].map((item) => <span key={item}>{item}</span>)}
                 </div>
               </div>
               <aside className="skills-panel">
